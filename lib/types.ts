@@ -59,6 +59,27 @@ export const ASPECT_RATIO_DIMENSIONS: Record<AspectRatio, { width: number; heigh
 export const SAMPLE_AUDIO_PATH = '/sample.m4a';
 export const SAMPLE_AUDIO_NAME = 'sample.m4a';
 
+export const SAMPLE_CAPTIONS: Caption[] = [
+  {
+    id: 'sample-cap-1',
+    start: 1.8,
+    end: 5.1,
+    text: 'Hello everyone, my name is Wisdom Mighty Ochei.',
+  },
+  {
+    id: 'sample-cap-2',
+    start: 5.2,
+    end: 8.6,
+    text: "I'm a full-stack developer based in Nigeria.",
+  },
+  {
+    id: 'sample-cap-3',
+    start: 9.2,
+    end: 14.9,
+    text: 'I have three years of experience across frontend and backend.',
+  },
+];
+
 export const MAX_CLIP_SECONDS = 60;
 export const MIN_CLIP_SECONDS = 1;
 export const WARN_FILE_BYTES = 50 * 1024 * 1024;
@@ -70,8 +91,8 @@ export const DEFAULT_SETTINGS: AudiogramSettings = {
   aspectRatio: '1:1',
   waveformStyle: 'bars',
   accentColor: '#14b8a6',
-  backgroundColor: '#111318',
-  textColor: '#f3f4f6',
+  backgroundColor: '#222732',
+  textColor: '#f1f3f7',
   backgroundImageUrl: null,
   backgroundImageName: null,
   title: 'WaveForm Episode Clip',

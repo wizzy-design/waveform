@@ -203,7 +203,13 @@ export function drawAudiogramFrame(
   const isLandscape = width > height;
   const padX = Math.round(width * (isLandscape ? 0.09 : 0.1));
   const contentWidth = width - padX * 2;
-  const fontFamily = '"DM Sans", system-ui, -apple-system, sans-serif';
+  const resolvedFontVar =
+    typeof window !== 'undefined'
+      ? getComputedStyle(document.documentElement).getPropertyValue('--font-dm-sans').trim()
+      : '';
+  const fontFamily = resolvedFontVar
+    ? `${resolvedFontVar}, "DM Sans", system-ui, -apple-system, sans-serif`
+    : '"DM Sans", system-ui, -apple-system, sans-serif';
 
   // 1. Background colour or cover image
   ctx.fillStyle = settings.backgroundColor || '#111318';

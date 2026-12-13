@@ -71,13 +71,12 @@ export function AudioDropzone({
           tabIndex={-1}
           aria-hidden="true"
         />
-        <span className="inline-flex min-w-0 items-center gap-2 text-[var(--wf-text)]">
-          <AudioLines className="h-4 w-4 shrink-0 text-[var(--wf-accent)]" aria-hidden="true" />
-          <span className="max-w-[180px] truncate font-medium sm:max-w-[240px]" title={audioName}>
+        <span className="inline-flex min-w-0 items-baseline gap-2.5">
+          <span className="max-w-[180px] truncate text-xs font-medium text-[var(--wf-text)] sm:max-w-[240px]" title={audioName}>
             {audioName}
           </span>
           {typeof audioSize === 'number' && (
-            <span className="font-mono text-xs text-[var(--wf-muted)] tabular-nums">
+            <span className="hidden font-mono text-[11px] text-[var(--wf-muted)] tabular-nums sm:inline">
               {formatFileSize(audioSize)}
             </span>
           )}
@@ -88,7 +87,7 @@ export function AudioDropzone({
           disabled={isLoading}
           className="inline-flex items-center gap-1.5 border border-[var(--wf-border)] px-2.5 py-1 text-xs text-[var(--wf-muted)] transition-colors hover:border-[var(--wf-border-strong)] hover:text-[var(--wf-text)] disabled:opacity-50"
         >
-          <Upload className="h-3.5 w-3.5" aria-hidden="true" />
+          <Upload className="h-3 w-3" aria-hidden="true" />
           Replace
         </button>
         {warning && (

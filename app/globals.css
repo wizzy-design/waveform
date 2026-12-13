@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --wf-bg: #0f1012;
-  --wf-surface: #17181c;
-  --wf-border: #26282e;
-  --wf-border-strong: #373a42;
-  --wf-text: #eceef2;
-  --wf-muted: #9296a0;
+  --wf-bg: #1f232b;
+  --wf-surface: #272c36;
+  --wf-well: #191d24;
+  --wf-border: #373e4c;
+  --wf-border-strong: #495264;
+  --wf-text: #f1f3f7;
+  --wf-muted: #a6afc0;
   --wf-accent: #14b8a6;
 }
 

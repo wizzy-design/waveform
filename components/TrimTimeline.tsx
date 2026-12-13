@@ -239,7 +239,7 @@ export function TrimTimeline({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative h-16 w-full cursor-crosshair touch-none select-none overflow-hidden border border-[var(--wf-border)] bg-[#0b0c0f]"
+        className="relative h-16 w-full cursor-crosshair touch-none select-none overflow-hidden border border-[var(--wf-border)] bg-[var(--wf-well)]"
       >
         <canvas
           ref={canvasRef}

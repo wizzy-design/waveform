@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AudioLines } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AudioLines } from "lucide-react";
 import {
   type AspectRatio,
   type AudioAsset,
@@ -10,15 +10,20 @@ import {
   DEFAULT_SETTINGS,
   type ExportState,
   type ExportSupportInfo,
-} from '@/lib/types';
-import { decodeAudioFile, loadSampleAudio, validateAudioFile } from '@/lib/audio';
-import { clamp, initialTrimRange } from '@/lib/timecode';
-import { checkExportSupport, exportAudiogramMp4 } from '@/lib/exporter';
-import { AudioDropzone } from './AudioDropzone';
-import { PreviewCanvas } from './PreviewCanvas';
-import { InspectorPanel } from './InspectorPanel';
-import { TrimTimeline } from './TrimTimeline';
-import { ExportBar } from './ExportBar';
+  SAMPLE_CAPTIONS,
+} from "@/lib/types";
+import {
+  decodeAudioFile,
+  loadSampleAudio,
+  validateAudioFile,
+} from "@/lib/audio";
+import { clamp, initialTrimRange } from "@/lib/timecode";
+import { checkExportSupport, exportAudiogramMp4 } from "@/lib/exporter";
+import { AudioDropzone } from "./AudioDropzone";
+import { PreviewCanvas } from "./PreviewCanvas";
+import { InspectorPanel } from "./InspectorPanel";
+import { TrimTimeline } from "./TrimTimeline";
+import { ExportBar } from "./ExportBar";
 
 export function WaveformEditor() {
   const [audioAsset, setAudioAsset] = useState<AudioAsset | null>(null);
@@ -33,7 +38,9 @@ export function WaveformEditor() {
 
   const [settings, setSettings] = useState<AudiogramSettings>(DEFAULT_SETTINGS);
   const [captions, setCaptions] = useState<Caption[]>([]);
-  const [bgImageElement, setBgImageElement] = useState<HTMLImageElement | null>(null);
+  const [bgImageElement, setBgImageElement] = useState<HTMLImageElement | null>(
+    null,
+  );
 
   const [support, setSupport] = useState<ExportSupportInfo>({
     checked: false,
@@ -43,7 +50,7 @@ export function WaveformEditor() {
     audioCodec: null,
   });
   const [exportState, setExportState] = useState<ExportState>({
-    status: 'idle',
+    status: "idle",
     progress: 0,
   });
 
@@ -117,14 +124,15 @@ export function WaveformEditor() {
           : fromAbsoluteSec;
       const playLength = Math.max(0.05, trimEnd - startOffset);
 
-      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
+      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
         const AudioCtx =
           window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          (window as unknown as { webkitAudioContext: typeof AudioContext })
+            .webkitAudioContext;
         audioCtxRef.current = new AudioCtx();
       }
       const ctx = audioCtxRef.current;
-      if (ctx.state === 'suspended') {
+      if (ctx.state === "suspended") {
         void ctx.resume();
       }
 
@@ -175,13 +183,13 @@ export function WaveformEditor() {
   useEffect(() => {
     if (!audioAsset) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.code !== 'Space') return;
+      if (e.code !== "Space") return;
       const target = e.target as HTMLElement | null;
       const tag = target?.tagName.toLowerCase();
       if (
-        tag === 'input' ||
-        tag === 'textarea' ||
-        tag === 'select' ||
+        tag === "input" ||
+        tag === "textarea" ||
+        tag === "select" ||
         target?.isContentEditable
       ) {
         return;
@@ -189,23 +197,34 @@ export function WaveformEditor() {
       e.preventDefault();
       handleTogglePlay();
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [audioAsset, handleTogglePlay]);
 
   const applyLoadedAsset = useCallback(
-    (asset: AudioAsset) => {
+    (asset: AudioAsset, initialCaptions: Caption[] = []) => {
       stopPlaybackInternal();
       const range = initialTrimRange(asset.duration);
       setAudioAsset(asset);
       setTrimStart(range.start);
       setTrimEnd(range.end);
       setCurrentTime(range.start);
-      setCaptions([]);
-      setExportState({ status: 'idle', progress: 0 });
+      setCaptions(
+        initialCaptions
+          .filter((cap) => cap.start < range.end)
+          .map((cap) => ({
+            ...cap,
+            end: Math.min(cap.end, Number(range.end.toFixed(1))),
+          })),
+      );
+      setExportState({ status: "idle", progress: 0 });
       setSettings((prev) => ({
         ...prev,
-        title: asset.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim() || prev.title,
+        title:
+          asset.name
+            .replace(/\.[^.]+$/, "")
+            .replace(/[-_]+/g, " ")
+            .trim() || prev.title,
       }));
     },
     [stopPlaybackInternal],
@@ -217,7 +236,7 @@ export function WaveformEditor() {
       setAudioWarning(null);
       const validation = validateAudioFile(file);
       if (!validation.ok) {
-        setAudioError(validation.error || 'Invalid audio file.');
+        setAudioError(validation.error || "Invalid audio file.");
         return;
       }
       if (validation.warning) {
@@ -229,7 +248,9 @@ export function WaveformEditor() {
         const asset = await decodeAudioFile(file);
         applyLoadedAsset(asset);
       } catch (err) {
-        setAudioError(err instanceof Error ? err.message : 'Failed to decode audio.');
+        setAudioError(
+          err instanceof Error ? err.message : "Failed to decode audio.",
+        );
       } finally {
         setIsLoadingAudio(false);
       }
@@ -243,9 +264,11 @@ export function WaveformEditor() {
     setIsLoadingAudio(true);
     try {
       const asset = await loadSampleAudio();
-      applyLoadedAsset(asset);
+      applyLoadedAsset(asset, SAMPLE_CAPTIONS);
     } catch (err) {
-      setAudioError(err instanceof Error ? err.message : 'Failed to load sample audio.');
+      setAudioError(
+        err instanceof Error ? err.message : "Failed to load sample audio.",
+      );
     } finally {
       setIsLoadingAudio(false);
     }
@@ -281,9 +304,12 @@ export function WaveformEditor() {
     [handleSeek, trimStart],
   );
 
-  const handleSettingsChange = useCallback((patch: Partial<AudiogramSettings>) => {
-    setSettings((prev) => ({ ...prev, ...patch }));
-  }, []);
+  const handleSettingsChange = useCallback(
+    (patch: Partial<AudiogramSettings>) => {
+      setSettings((prev) => ({ ...prev, ...patch }));
+    },
+    [],
+  );
 
   const handleAspectRatioChange = useCallback((aspectRatio: AspectRatio) => {
     setSettings((prev) => ({ ...prev, aspectRatio }));
@@ -305,8 +331,8 @@ export function WaveformEditor() {
       return;
     }
 
-    if (!file.type.startsWith('image/')) {
-      setAudioError('Background file must be an image (PNG, JPG, or WebP).');
+    if (!file.type.startsWith("image/")) {
+      setAudioError("Background file must be an image (PNG, JPG, or WebP).");
       return;
     }
 
@@ -324,7 +350,7 @@ export function WaveformEditor() {
     img.onerror = () => {
       URL.revokeObjectURL(url);
       bgObjectUrlRef.current = null;
-      setAudioError('Could not load background image.');
+      setAudioError("Could not load background image.");
     };
     img.src = url;
   }, []);
@@ -340,7 +366,7 @@ export function WaveformEditor() {
     const controller = new AbortController();
     exportAbortRef.current = controller;
 
-    setExportState({ status: 'exporting', progress: 0 });
+    setExportState({ status: "exporting", progress: 0 });
 
     try {
       const result = await exportAudiogramMp4({
@@ -352,7 +378,7 @@ export function WaveformEditor() {
         backgroundImage: bgImageElement,
         onProgress: (progress) => {
           setExportState((prev) =>
-            prev.status === 'exporting' ? { ...prev, progress } : prev,
+            prev.status === "exporting" ? { ...prev, progress } : prev,
           );
         },
         signal: controller.signal,
@@ -365,7 +391,7 @@ export function WaveformEditor() {
       lastDownloadUrlRef.current = url;
 
       setExportState({
-        status: 'done',
+        status: "done",
         progress: 1,
         downloadUrl: url,
         filename: result.filename,
@@ -373,20 +399,20 @@ export function WaveformEditor() {
       });
 
       // Trigger automatic browser download
-      const a = document.createElement('a');
+      const a = document.createElement("a");
       a.href = url;
       a.download = result.filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
     } catch (err) {
-      if (err instanceof DOMException && err.name === 'AbortError') {
-        setExportState({ status: 'cancelled', progress: 0 });
+      if (err instanceof DOMException && err.name === "AbortError") {
+        setExportState({ status: "cancelled", progress: 0 });
       } else {
         setExportState({
-          status: 'error',
+          status: "error",
           progress: 0,
-          message: err instanceof Error ? err.message : 'Export failed.',
+          message: err instanceof Error ? err.message : "Export failed.",
         });
       }
     } finally {
@@ -413,23 +439,32 @@ export function WaveformEditor() {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--wf-bg)] text-[var(--wf-text)] lg:h-screen lg:overflow-hidden">
       {/* Top workspace bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--wf-border)] bg-[var(--wf-surface)] px-4 py-2.5 sm:px-5">
-        <div className="flex items-center gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--wf-border)] bg-[var(--wf-surface)] px-5 py-3">
+        <div className="flex flex-wrap items-center gap-4">
           <h1 className="inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-[var(--wf-text)]">
-            <AudioLines className="h-4 w-4 text-[var(--wf-accent)]" aria-hidden="true" />
+            <AudioLines
+              className="h-4 w-4 text-[var(--wf-accent)]"
+              aria-hidden="true"
+            />
             WaveForm
           </h1>
           {audioAsset && (
-            <AudioDropzone
-              hasAudio
-              audioName={audioAsset.name}
-              audioSize={audioAsset.fileSize}
-              isLoading={isLoadingAudio}
-              error={audioError}
-              warning={audioWarning}
-              onFileSelected={handleFileSelected}
-              onLoadSample={handleLoadSample}
-            />
+            <>
+              <span
+                className="hidden h-4 w-px bg-[var(--wf-border-strong)] sm:block"
+                aria-hidden="true"
+              />
+              <AudioDropzone
+                hasAudio
+                audioName={audioAsset.name}
+                audioSize={audioAsset.fileSize}
+                isLoading={isLoadingAudio}
+                error={audioError}
+                warning={audioWarning}
+                onFileSelected={handleFileSelected}
+                onLoadSample={handleLoadSample}
+              />
+            </>
           )}
         </div>
 

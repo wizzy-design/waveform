@@ -152,6 +152,11 @@ export async function exportAudiogramMp4(options: ExportMp4Options): Promise<Exp
   // Slice exact audio range
   const trimmedAudio = sliceAudioBuffer(audioAsset.buffer, trimStart, trimEnd);
 
+  // Ensure web fonts (e.g. DM Sans via next/font) are loaded before drawing export frames
+  if (typeof document !== 'undefined' && document.fonts?.ready) {
+    await document.fonts.ready;
+  }
+
   // Offscreen/detached canvas matching exact export dimensions
   const canvas = document.createElement('canvas');
   canvas.width = width;

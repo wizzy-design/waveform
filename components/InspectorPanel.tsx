@@ -124,7 +124,7 @@ export function InspectorPanel({
                 maxLength={120}
                 onChange={(e) => onSettingsChange({ title: e.target.value })}
                 placeholder="Episode title or hook…"
-                className="w-full border border-[var(--wf-border)] bg-[#0b0c0f] px-3 py-2 text-sm text-[var(--wf-text)] placeholder:text-[var(--wf-muted)]/60"
+                className="w-full border border-[var(--wf-border)] bg-[var(--wf-well)] px-3 py-2 text-sm text-[var(--wf-text)] placeholder:text-[var(--wf-muted)]/60"
               />
             </div>
 
@@ -145,7 +145,7 @@ export function InspectorPanel({
                       className={`py-2 text-xs font-medium transition-colors ${
                         active
                           ? 'bg-[var(--wf-accent)] text-[#061311]'
-                          : 'bg-[#0b0c0f] text-[var(--wf-muted)] hover:text-[var(--wf-text)]'
+                          : 'bg-[var(--wf-well)] text-[var(--wf-muted)] hover:text-[var(--wf-text)]'
                       }`}
                     >
                       {opt.label}
@@ -199,7 +199,7 @@ export function InspectorPanel({
                 >
                   Background
                 </label>
-                <div className="flex items-center gap-2 border border-[var(--wf-border)] bg-[#0b0c0f] px-2 py-1">
+                <div className="flex items-center gap-2 border border-[var(--wf-border)] bg-[var(--wf-well)] px-2 py-1">
                   <input
                     id="wf-bg-color"
                     type="color"
@@ -220,7 +220,7 @@ export function InspectorPanel({
                 >
                   Text
                 </label>
-                <div className="flex items-center gap-2 border border-[var(--wf-border)] bg-[#0b0c0f] px-2 py-1">
+                <div className="flex items-center gap-2 border border-[var(--wf-border)] bg-[var(--wf-well)] px-2 py-1">
                   <input
                     id="wf-text-color"
                     type="color"
@@ -250,7 +250,7 @@ export function InspectorPanel({
                 aria-hidden="true"
               />
               {settings.backgroundImageUrl ? (
-                <div className="flex items-center justify-between gap-2 border border-[var(--wf-border)] bg-[#0b0c0f] px-2.5 py-2 text-xs">
+                <div className="flex items-center justify-between gap-2 border border-[var(--wf-border)] bg-[var(--wf-well)] px-2.5 py-2 text-xs">
                   <span className="inline-flex min-w-0 items-center gap-2 text-[var(--wf-text)]">
                     <ImageIcon className="h-3.5 w-3.5 shrink-0 text-[var(--wf-accent)]" aria-hidden="true" />
                     <span className="truncate">{settings.backgroundImageName || 'Image loaded'}</span>
@@ -304,7 +304,7 @@ export function InspectorPanel({
                   return (
                     <li
                       key={cap.id}
-                      className="space-y-2 border border-[var(--wf-border)] bg-[#0b0c0f] p-2.5"
+                      className="space-y-2 border border-[var(--wf-border)] bg-[var(--wf-well)] p-2.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <button
